@@ -1,0 +1,205 @@
+{
+  "info": {
+    "_postman_id": "b3d1a2c4-f9e8-4d07-a123-0e5678901234",
+    "name": "Bookstore API",
+    "description": "CS 224 Assignment 2 — Online Bookstore Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "description": "Returns all books with default pagination (page=1, limit=10)."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Books — Paginated",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?page=1&limit=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "5" }
+          ]
+        },
+        "description": "Paginate results — page 1 with 5 books per page."
+      },
+      "response": []
+    },
+    {
+      "name": "Search Books by Author",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?author=orwell",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "author", "value": "orwell" }
+          ]
+        },
+        "description": "Case-insensitive search by author name."
+      },
+      "response": []
+    },
+    {
+      "name": "Search Books by Genre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?genre=fiction",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "genre", "value": "fiction" }
+          ]
+        },
+        "description": "Case-insensitive search by genre."
+      },
+      "response": []
+    },
+    {
+      "name": "Search Books by Author + Genre",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books?author=orwell&genre=fiction&page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"],
+          "query": [
+            { "key": "author", "value": "orwell" },
+            { "key": "genre", "value": "fiction" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" }
+          ]
+        },
+        "description": "Combined search with pagination."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Book",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/BOOK_ID_HERE",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "BOOK_ID_HERE"]
+        },
+        "description": "Replace BOOK_ID_HERE with a real MongoDB ObjectId from a POST response."
+      },
+      "response": []
+    },
+    {
+      "name": "Add a Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"genre\": \"Dystopian Fiction\",\n  \"price\": 12.99,\n  \"publishedDate\": \"1949-06-08\",\n  \"inStock\": true\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "description": "Create a new book. Returns 201 on success."
+      },
+      "response": []
+    },
+    {
+      "name": "Add a Book — Missing Required Fields (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"genre\": \"Fiction\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books"]
+        },
+        "description": "Should return 400 with validation error message."
+      },
+      "response": []
+    },
+    {
+      "name": "Update a Book",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"genre\": \"Dystopian Fiction\",\n  \"price\": 14.99,\n  \"inStock\": false\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/books/BOOK_ID_HERE",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "BOOK_ID_HERE"]
+        },
+        "description": "Replace BOOK_ID_HERE with a real ObjectId. Returns updated book."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a Book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/BOOK_ID_HERE",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "books", "BOOK_ID_HERE"]
+        },
+        "description": "Replace BOOK_ID_HERE with a real ObjectId. Returns success message."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Unknown Route (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/unknown",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "unknown"]
+        },
+        "description": "Tests the global 404 catch-all middleware."
+      },
+      "response": []
+    }
+  ]
+}
